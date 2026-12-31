@@ -30,7 +30,8 @@ function fmt(k,v){const N='\u00a0';
  if(k==='gads')return v<0?Math.round(-v)+N+t('bc'):String(Math.round(v));
  return num(Math.abs(v),1)+'°'+N+t(v<0?'S':'N')}
 /* ---------- bildes no Vikipēdijas ---------- */
-const IM={},wait={};let pend=[];
+const IM={},wait={};for(const[k,p]of Object.entries(window.VVM_IMG||{})){const f=p.split('/').pop();IM[k]='https://thumb.wikimedia.org/wikipedia/commons/'+(k==='Gentoo penguin'?p:`thumb/${p}/960px-${f}${/svg$/.test(f)?'.png':''}`)}
+let pend=[];
 function pics(list){const need=[...new Set(list)].filter(x=>!IM[x]&&!pend.includes(x));if(!need.length)return;
  for(let i=0;i<need.length;i+=50){const b=need.slice(i,i+50);pend.push(...b);
   fetch('https://en.wikipedia.org/w/api.php?'+new URLSearchParams({action:'query',format:'json',formatversion:'2',origin:'*',redirects:'1',prop:'pageimages',piprop:'thumbnail',pithumbsize:'960',pilimit:'50',titles:b.join('|')})).then(r=>r.json()).then(j=>{
@@ -48,7 +49,7 @@ function panel(k,it,at,open){const e=document.createElement('div');e.className='
  const q=s=>e.querySelector(s),im=q('img');e.it=it;e.k=k;e.txt=()=>{q('.nm').textContent=it[L[O.lang]];const a=T[O.lang].q[k];q('.hi span').textContent=a[1];q('.lo span').textContent=a[2];if(!e.busy)q('.vl').textContent=fmt(k,it[4]);const u=IM[it[0]],pg=u&&page(u);q('.cr').innerHTML=pg?`<a target="_blank" rel="noopener"></a>`:'';if(pg){q('.cr a').href=pg;q('.cr a').textContent=t('photo')}};
  e.open=o=>{q('.vl').hidden=!o;q('.ask').hidden=!!o};e.open(open);
  q('.hi').onclick=()=>pick(1);q('.lo').onclick=()=>pick(-1);
- const set=()=>{const u=IM[it[0]];if(!u)return;const f=q('.ph');if(k==='platiba'||k==='iedzivotaji')f.classList.add('flag');else if(/\.svg/i.test(u)&&k==='gads')f.classList.add('logo');im.onload=()=>im.classList.add('ok');im.src=u;e.txt()};
+ const set=()=>{const u=IM[it[0]];if(!u)return;const f=q('.ph');if(k==='platiba'||k==='iedzivotaji')f.classList.add('flag');else if(/\.(svg|png)/i.test(u)&&k==='gads')f.classList.add('logo');im.onload=()=>im.classList.add('ok');im.src=u;e.txt()};
  IM[it[0]]?set():(wait[it[0]]=wait[it[0]]||[]).push(set);e.txt();return e}
 /* ---------- spēle ---------- */
 let A,B,C,k,score,hp,turn,st='menu',step=0,order=[],tm=0,ses=0;

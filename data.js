@@ -384,7 +384,6 @@ gads:[
 ["PlayStation (console)","PlayStation","PlayStation","PlayStation",1994],
 ["Google","Google","Google","Google",1998],
 ["Wikipedia","Vikipēdija","Wikipedia","Wikipedia",2001],
-["YouTube","YouTube","YouTube","YouTube",2005],
 ["IPhone (1st generation)","Pirmais iPhone","First iPhone","Pierwszy iPhone",2007],
 ["Burj Khalifa","Burdž Halīfa","Burj Khalifa","Burdż Chalifa",2010],
 ["Instagram","Instagram","Instagram","Instagram",2010]],
@@ -470,3 +469,5 @@ kosmoss:[
 ["Phobos (moon)","Foboss","Phobos","Fobos",22],
 ["Deimos (moon)","Deimoss","Deimos","Deimos",12]]
 };
+/* labākas bildes no Wikimedia Commons, kur raksta galvenā bilde ir logotips vai karte */
+window.VVM_IMG={"CN Tower":"9/96/Toronto_-_ON_-_Toronto_Harbourfront7.jpg","One World Trade Center":"9/93/View_to_One_World_Trade_Center.jpg","Ostankino Tower":"5/50/2019-07-28-3385-Moscow-Ostankino-Tower.jpg","Taipei 101":"8/8c/Taipei_101_from_Xiangshan_20250905.jpg","Petronas Towers":"d/dd/The_Twins_SE_Asia_2019_%2849171985716%29_%284to3-1%29.jpg","Paraná River":"8/85/City_of_Posadas.jpg","Murray River":"6/6e/MurrayBridgeMurrayRiver.JPG","Daugava":"5/57/DaugavaRigaFromStPetersChurchTower.jpg","Tagus":"f/f3/Toledo_Reflections.jpg","TGV":"0/06/TGV_double_decker_DSC00132.jpg","Instagram":"9/95/Instagram_logo_2022.svg","National Library of Latvia":"6/60/National_Bibliothek_Lettlands_1.jpg","Gentoo penguin":"c/c5/Manchot_papou_-_Gentoo_Penguin.jpg"};

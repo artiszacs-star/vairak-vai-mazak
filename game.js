@@ -30,7 +30,7 @@ function fmt(k,v){const N='\u00a0';
  if(k==='gads')return v<0?Math.round(-v)+N+t('bc'):String(Math.round(v));
  return num(Math.abs(v),1)+'°'+N+t(v<0?'S':'N')}
 /* ---------- bildes no Vikipēdijas ---------- */
-const IM={},wait={};for(const[k,p]of Object.entries(window.VVM_IMG||{})){const f=p.split('/').pop();IM[k]='https://thumb.wikimedia.org/wikipedia/commons/'+(k==='Gentoo penguin'?p:`thumb/${p}/960px-${f}${/svg$/.test(f)?'.png':''}`)}
+const IM={},wait={};for(const[k,p]of Object.entries(window.VVM_IMG||{})){const f=p.split('/').pop();IM[k]=k==='Gentoo penguin'?'https://upload.wikimedia.org/wikipedia/commons/'+p:`https://thumb.wikimedia.org/wikipedia/commons/thumb/${p}/960px-${f}${/svg$/.test(f)?'.png':''}`}
 let pend=[];
 function pics(list){const need=[...new Set(list)].filter(x=>!IM[x]&&!pend.includes(x));if(!need.length)return;
  for(let i=0;i<need.length;i+=50){const b=need.slice(i,i+50);pend.push(...b);

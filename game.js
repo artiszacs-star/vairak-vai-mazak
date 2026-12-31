@@ -14,7 +14,7 @@ pl:{title:'Więcej czy mniej',sub:'Dwa zdjęcia, jedno pytanie. Jak długo wytrw
  q:{svars:['Ile waży?','Więcej','Mniej'],atrums:['Jaka jest największa prędkość?','Szybciej','Wolniej'],kalni:['Jak wysoka jest góra?','Wyższa','Niższa'],ekas:['Jak wysoka jest budowla?','Wyższa','Niższa'],upes:['Jak długa jest rzeka?','Dłuższa','Krótsza'],platiba:['Jak duża jest powierzchnia?','Większa','Mniejsza'],iedzivotaji:['Ilu ma mieszkańców?','Więcej','Mniej'],gads:['W którym roku powstało?','Później','Wcześniej'],ziemeli:['Gdzie leży?','Dalej na północ','Dalej na południe'],kosmoss:['Jak duża jest średnica?','Większa','Mniejsza']},
  m:'mln',b:'mld',bc:'p.n.e.',N:'N',S:'S'}};
 /* mazākā pieļaujamā starpība un sākuma (vieglā) starpība; r = attiecība, d = starpība */
-const G={svars:['r',1.5,5],atrums:['r',1.35,3],kalni:['r',1.06,1.9],ekas:['r',1.07,2.4],upes:['r',1.18,3],platiba:['r',1.12,4],iedzivotaji:['r',1.22,4],gads:['d',4,45],ziemeli:['d',1.2,18],kosmoss:['r',1.06,2.4]};
+const G={svars:['r',1.5,5],atrums:['r',1.35,3],kalni:['r',1.06,1.9],ekas:['r',1.07,2.4],upes:['r',1.18,3],platiba:['r',1.12,4],iedzivotaji:['r',1.22,4],gads:['d',4,45],ziemeli:['d',1.1,18],kosmoss:['r',1.06,2.4]};
 const KEYS=Object.keys(DB),ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('vvm-'+k));localStorage.setItem('vvm-'+k,JSON.stringify(v))}catch{return null}};
 const nl=(navigator.language||'en').slice(0,2),O=Object.assign({theme:'mix',who:1,hp:1,lang:L[nl]?nl:'en',snd:true},ls('opt'));if(!T[O.lang])O.lang='en';if(O.theme!=='mix'&&!DB[O.theme])O.theme='mix';
 let best=ls('best')||{},seen=ls('seen')||{n:0};
